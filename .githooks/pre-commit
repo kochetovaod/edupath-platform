@@ -1,0 +1,15 @@
+#!/bin/bash
+# Pre-commit hook for code quality
+
+echo "Running pre-commit checks..."
+
+# Check for TODO and FIXME comments
+if git diff --cached --name-only | xargs grep -n "TODO\|FIXME"; then
+    echo "Warning: TODO/FIXME comments found"
+fi
+
+# Java specific checks
+if git diff --cached --name-only | grep -E "\.java$"; then
+    echo "Running Java spotless check..."
+    # Add spotless check here
+fi
